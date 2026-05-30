@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>掛號統計</title>
+    <style>
+        table { border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid black; padding: 8px; }
+        body { font-family: "Microsoft JhengHei", sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: #0F2443; border-bottom: 3px solid #14B8A6; padding-bottom: 8px; }
+        nav { background: #0F2443; padding: 12px; border-radius: 8px; margin-bottom: 24px; }
+        nav a { color: white; margin-right: 20px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #5EEAD4; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a th:href="@{/}">首頁</a>
+        <a th:href="@{/doctors}">醫師清單</a>
+        <a th:href="@{/appointment/new}">線上掛號</a>
+        <a th:href="@{/patients}">病歷資料</a>
+        <a th:href="@{/appointments}">掛號紀錄</a>
+        <a th:href="@{/stats}">統計資訊</a>
+        <a th:href="@{/login}">醫師登入</a>
+    </nav>
+
+    <h1>掛號統計資料</h1>
+    
+    <ul>
+        <li>醫師總數： <span th:text="${doctorCount}"></span></li>
+        <li>病患總數： <span th:text="${patientCount}"></span></li>
+        <li>掛號總數： <span th:text="${appointmentCount}"></span></li>
+    </ul>
+
+    <h2>依科別分組的掛號數</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>科別</th>
+                <th>掛號數</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="stat : ${deptStats}">
+                <td th:text="${stat[0]}"></td>
+                <td th:text="${stat[1]}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

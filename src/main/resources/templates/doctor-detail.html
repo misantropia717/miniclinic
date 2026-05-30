@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>醫師詳細資料 - MiniClinic</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: #0F2443; border-bottom: 3px solid #14B8A6; padding-bottom: 8px; }
+        nav { background: #0F2443; padding: 12px; border-radius: 8px; margin-bottom: 24px; }
+        nav a { color: white; margin-right: 20px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #5EEAD4; }
+        .detail-card { background: #F8FAFC; padding: 20px; border-radius: 8px; border: 1px solid #E2E8F0; margin-top: 20px;}
+        .detail-row { margin-bottom: 15px; font-size: 16px; }
+        .detail-label { font-weight: bold; color: #0F2443; display: inline-block; width: 100px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a th:href="@{/}">首頁</a>
+        <a th:href="@{/doctors}">醫師清單</a>
+        <a th:href="@{/appointment/new}">線上掛號</a>
+        <a th:href="@{/patients}">病歷資料</a>
+        <a th:href="@{/appointments}">掛號紀錄</a>
+        <a th:href="@{/stats}">統計資訊</a>
+        <a th:href="@{/login}">醫師登入</a>
+    </nav>
+
+    <h1>醫師詳細資料</h1>
+
+    <div th:if="${doctor != null}" class="detail-card">
+        <div class="detail-row"><span class="detail-label">醫師代碼：</span><span th:text="${doctor.doctorId}"></span></div>
+        <div class="detail-row"><span class="detail-label">姓名：</span><span th:text="${doctor.name}"></span></div>
+        <div class="detail-row"><span class="detail-label">科別：</span><span th:text="${doctor.department}"></span></div>
+        <div class="detail-row"><span class="detail-label">專長：</span><span th:text="${doctor.specialty}"></span></div>
+    </div>
+    <p th:if="${doctor == null}" style="color: red;">查無此醫師資料。</p>
+    <p style="margin-top: 20px;"><a th:href="@{/doctors}">← 返回醫師清單</a></p>
+</body>
+</html>
