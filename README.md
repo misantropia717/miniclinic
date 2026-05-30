@@ -3,9 +3,7 @@
 一個以 Spring Boot 實作的社區診所掛號系統，支援醫師登入、病患掛號、掛號狀態管理等功能。
 
 ## 線上 Demo
-
-https://miniclinic-你的帳號.onrender.com
-*(請在部署成功後，將「你的帳號」替換成實際的網址)*
+https://miniclinic.onrender.com
 
 ## 技術棧
 
@@ -29,7 +27,7 @@ https://miniclinic-你的帳號.onrender.com
 ## 本機執行
 
 ```bash
-git clone https://github.com/你的帳號/miniclinic.git
+git clone https://github.com/misantropia717/miniclinic.git
 cd miniclinic
 ./mvnw spring-boot:run
 ```
